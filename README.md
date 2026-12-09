@@ -41,8 +41,8 @@ Bekende voorbeeldnummers (zoals `NL91ABNA0417164300` en `111222333`) worden herk
 Vereist: Claude Code en Python 3.10 of nieuwer (`python3` op je pad). Geen andere pakketten.
 
 ```
-/plugin marketplace add taxinatra/AVG-Guard
-/plugin install avg-wachter@avg-guard
+/plugin marketplace add taxinatra/avg-wachter
+/plugin install avg-wachter@avg-wachter
 ```
 
 Daarna controleert de plugin elke prompt. Vraag `/avg-wachter:avg-uitleg` voor uitleg over waarom een gegeven riskant is.

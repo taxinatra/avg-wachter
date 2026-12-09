@@ -7,8 +7,8 @@
     "name": "Jeroen",
     "url": "https://github.com/taxinatra"
   },
-  "homepage": "https://github.com/taxinatra/AVG-Guard",
-  "repository": "https://github.com/taxinatra/AVG-Guard",
+  "homepage": "https://github.com/taxinatra/avg-wachter",
+  "repository": "https://github.com/taxinatra/avg-wachter",
   "license": "MIT",
   "keywords": ["avg", "gdpr", "privacy", "pii", "bsn", "iban", "nederland"]
 }
