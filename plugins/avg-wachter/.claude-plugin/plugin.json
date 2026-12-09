@@ -1,0 +1,14 @@
+{
+  "name": "avg-wachter",
+  "displayName": "AVG-wachter",
+  "version": "0.2.0",
+  "description": "Houdt Nederlandse persoonsgegevens (BSN, IBAN, telefoon, adres) tegen voordat ze naar Claude gaan, met echte validatie zoals de elfproef en mod-97.",
+  "author": {
+    "name": "Jeroen",
+    "url": "https://github.com/taxinatra"
+  },
+  "homepage": "https://github.com/taxinatra/AVG-Guard",
+  "repository": "https://github.com/taxinatra/AVG-Guard",
+  "license": "MIT",
+  "keywords": ["avg", "gdpr", "privacy", "pii", "bsn", "iban", "nederland"]
+}

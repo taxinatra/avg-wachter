@@ -1,0 +1,15 @@
+{
+  "name": "avg-guard",
+  "description": "AVG-wachter: privacybewaking voor Nederlandse persoonsgegevens in Claude Code",
+  "owner": {
+    "name": "Jeroen",
+    "url": "https://github.com/taxinatra"
+  },
+  "plugins": [
+    {
+      "name": "avg-wachter",
+      "source": "./plugins/avg-wachter",
+      "description": "Houdt BSN's, IBAN's, telefoonnummers en adressen tegen voordat ze naar Claude gaan."
+    }
+  ]
+}
