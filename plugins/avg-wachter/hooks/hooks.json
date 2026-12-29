@@ -2,13 +2,13 @@
   "description": "AVG-wachter: controleert prompts en tooluitvoer op Nederlandse persoonsgegevens",
   "hooks": {
     "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"", "timeout": 10 }] }
+      { "hooks": [{ "type": "command", "command": "if python3 -c \"\" 2>/dev/null; then py=python3; else py=python; fi; \"$py\" \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"", "timeout": 10 }] }
     ],
     "PostToolUse": [
-      { "matcher": "Read|Bash|Grep", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"", "timeout": 30 }] }
+      { "matcher": "Read|Bash|PowerShell|Grep", "hooks": [{ "type": "command", "command": "if python3 -c \"\" 2>/dev/null; then py=python3; else py=python; fi; \"$py\" \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"", "timeout": 30 }] }
     ],
     "PreToolUse": [
-      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"", "timeout": 10 }] }
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "if python3 -c \"\" 2>/dev/null; then py=python3; else py=python; fi; \"$py\" \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"", "timeout": 10 }] }
     ]
   }
 }

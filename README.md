@@ -19,7 +19,7 @@ Mail de klant met BSN [BSN-1] over zijn aanvraag
 
 | Gegeven | Controle | Standaard |
 | --- | --- | --- |
-| BSN | Elfproef, plus context (bsn, burgerservicenummer, klant ...) | Blokkeren |
+| BSN | Elfproef, plus context (bsn, burgerservicenummer, klant ...) | Blokkeren; een los nummer van 9 cijfers zonder context: waarschuwen |
 | IBAN | Mod-97 en lengte per land; NL-bankcodes | Blokkeren |
 | Telefoonnummer | Nederlands nummerplan: 06, vast, +31/0031; servicenummers (0800/0900) genegeerd | Waarschuwen |
 | Postcode met huisnummer | Geldige postcode (geen SA/SD/SS) met huisnummer ervoor of erna | Waarschuwen |
@@ -34,11 +34,11 @@ Bekende voorbeeldnummers (zoals `NL91ABNA0417164300` en `111222333`) worden herk
 
 **Blokkeren**: de prompt wordt niet verstuurd. Je krijgt een geanonimiseerde versie om te plakken. Bewust toch versturen? Begin de prompt met `#avg-ok`.
 
-**Bestanden en commando's** (Read, Bash, Grep): een tool heeft al gedraaid voordat de plugin de uitvoer ziet, dus blokkeren wordt hier anonimiseren. Claude krijgt `[BSN-1]` te zien in plaats van het nummer. Probeert Claude daarna een plaatshouder terug te schrijven in een bestand (Edit/Write), dan weigert de plugin dat, zodat je echte data heel blijft.
+**Bestanden en commando's** (Read, Bash, PowerShell, Grep): een tool heeft al gedraaid voordat de plugin de uitvoer ziet, dus blokkeren wordt hier anonimiseren. Claude krijgt `[BSN-1]` te zien in plaats van het nummer. Probeert Claude daarna een plaatshouder terug te schrijven in een bestand (Edit/Write), dan weigert de plugin dat, zodat je echte data heel blijft.
 
 ## Installeren
 
-Vereist: Claude Code en Python 3.10 of nieuwer (`python3` op je pad). Geen andere pakketten.
+Vereist: Claude Code en Python 3.10 of nieuwer (`python3` of `python` op je pad; op Windows ook Git Bash). Geen andere pakketten.
 
 ```
 /plugin marketplace add taxinatra/avg-wachter
@@ -57,9 +57,12 @@ Zet een `.avg-wachter.json` in je project, of `~/.claude/avg-wachter.json` voor 
   "modusPerType": { "bsn": "blokkeren", "iban": "waarschuwen", "telefoon": "uit" },
   "minimaleZekerheid": 0.6,
   "blokkeerZekerheid": 0.8,
+  "losseBsnMelden": true,
   "toegestaan": ["sha256:..."]
 }
 ```
+
+`losseBsnMelden` (standaard `true`): waarschuw ook bij een los getal van 9 cijfers dat de elfproef haalt. Zet op `false` als je te veel vals alarm krijgt. Claude Code vraagt dit ook bij het inschakelen van de plugin; een instellingenbestand gaat voor op dat antwoord.
 
 Modi: `waarschuwen`, `blokkeren`, `anonimiseren` (voor prompts gelijk aan blokkeren) en `uit`.
 Een waarde die altijd mag, zoals het IBAN van je eigen bedrijf, zet je als hash in `toegestaan`:
