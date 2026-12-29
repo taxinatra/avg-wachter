@@ -53,7 +53,7 @@ def _context(tekst: str, v: Vondst, koppen) -> str:
     return ctx.lower()
 
 
-def _weeg(tekst: str, v: Vondst, koppen=None) -> float:
+def _weeg(tekst: str, v: Vondst, koppen=None, losse_bsn: bool = True) -> float:
     ctx = _context(tekst, v, koppen)
     score = v.score
     if any(w in ctx for w in POSITIEF.get(v.type, ())):
@@ -69,6 +69,9 @@ def _weeg(tekst: str, v: Vondst, koppen=None) -> float:
     rechts = tekst[v.eind:v.eind + 2]
     if v.type in (BSN, TELEFOON) and (re.search(r"[/_#=:]$", links) or re.match(r"^[/_]", rechts)):
         score -= 0.2
+    # A bare nine-digit number that passes the check, with no clue either way: warn, never block.
+    if losse_bsn and v.type == BSN and score == v.score == 0.5:
+        score = 0.6
     return max(0.0, min(score, 1.0))
 
 
@@ -76,7 +79,7 @@ def waarde_hash(waarde: str) -> str:
     return "sha256:" + hashlib.sha256(waarde.encode("utf-8")).hexdigest()
 
 
-def scan(tekst: str, toegestaan: Iterable[str] = ()) -> List[Vondst]:
+def scan(tekst: str, toegestaan: Iterable[str] = (), losse_bsn: bool = True) -> List[Vondst]:
     """Geef alle vondsten in de tekst terug, met bijgestelde score, zonder overlap."""
     toegestaan = set(toegestaan)
     vondsten: List[Vondst] = []
@@ -85,7 +88,7 @@ def scan(tekst: str, toegestaan: Iterable[str] = ()) -> List[Vondst]:
         for v in detector(tekst):
             if waarde_hash(v.waarde) in toegestaan:
                 continue
-            v.score = _weeg(tekst, v, koppen)
+            v.score = _weeg(tekst, v, koppen, losse_bsn)
             vondsten.append(v)
 
     # Bij overlap wint de vondst met de hoogste score.

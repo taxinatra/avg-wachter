@@ -32,7 +32,7 @@ def main(argv) -> int:
 
     tekst = sys.stdin.read() if argv[2] == "-" else open(argv[2], encoding="utf-8", errors="replace").read()
     config = cfg.laad(os.getcwd())
-    vondsten = scan(tekst, config["toegestaan"])
+    vondsten = scan(tekst, config["toegestaan"], config["losseBsnMelden"] is not False)
     gemeld = 0
     for v in vondsten:
         if v.score < config["minimaleZekerheid"]:

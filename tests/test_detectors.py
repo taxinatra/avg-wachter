@@ -66,13 +66,14 @@ class TestBSN(unittest.TestCase):
         self.assertTrue(v.testgegeven)
 
     def test_willekeurige_getallen_zonder_context(self):
-        """Getallen zonder context mogen zelden tot actie leiden, ook als ze de elfproef halen."""
+        """Losse getallen die de elfproef halen (ongeveer 9%) mogen waarschuwen, nooit blokkeren."""
         rng = random.Random(1)
         acties = 0
         for _ in range(5000):
-            tekst = "Waarde: %09d" % rng.randint(100000000, 999999999)
-            acties += bool(types(tekst))
-        self.assertLess(acties / 5000, 0.01)
+            vondsten = scan("Waarde: %09d" % rng.randint(100000000, 999999999))
+            acties += any(v.score >= DREMPEL for v in vondsten)
+            self.assertFalse(any(v.score >= 0.8 for v in vondsten))
+        self.assertLess(acties / 5000, 0.10)
 
     def test_gegenereerde_bsns_met_context_gevonden(self):
         rng = random.Random(2)

@@ -10,5 +10,13 @@
   "homepage": "https://github.com/taxinatra/avg-wachter",
   "repository": "https://github.com/taxinatra/avg-wachter",
   "license": "MIT",
-  "keywords": ["avg", "gdpr", "privacy", "pii", "bsn", "iban", "nederland"]
+  "keywords": ["avg", "gdpr", "privacy", "pii", "bsn", "iban", "nederland"],
+  "userConfig": {
+    "losse_bsn_melden": {
+      "type": "boolean",
+      "title": "Los BSN melden",
+      "description": "Waarschuw ook bij een los getal van 9 cijfers dat de elfproef haalt. Geeft meer vals alarm.",
+      "default": true
+    }
+  }
 }

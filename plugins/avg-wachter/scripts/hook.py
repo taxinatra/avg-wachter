@@ -3,7 +3,7 @@
 
 Leest de hook-invoer (JSON) van stdin en geeft een antwoord (JSON) op stdout.
 - UserPromptSubmit: de prompt die de gebruiker verstuurt
-- PostToolUse (Read, Bash, Grep): wat een tool aan Claude teruggeeft
+- PostToolUse (Read, Bash, PowerShell, Grep): wat een tool aan Claude teruggeeft
 - PreToolUse (Edit, Write, MultiEdit): voorkomt dat plaatshouders in echte bestanden belanden
 """
 
@@ -43,7 +43,7 @@ def prompt_controle(invoer: dict) -> None:
         return
 
     config = cfg.laad(invoer.get("cwd"))
-    vondsten = filter_op_score(scan(prompt, config["toegestaan"]), config["minimaleZekerheid"])
+    vondsten = filter_op_score(scan(prompt, config["toegestaan"], config["losseBsnMelden"] is not False), config["minimaleZekerheid"])
     echte = [v for v in vondsten if not v.testgegeven]
     testgegevens = [v for v in vondsten if v.testgegeven]
     echte = [v for v in echte if cfg.modus_voor(config, v.type, v.score) != cfg.UIT]
@@ -122,7 +122,7 @@ def tool_uitvoer_controle(invoer: dict) -> None:
             _antwoord({"systemMessage": "AVG-wachter: uitvoer van %s te groot om te controleren (%d tekens)."
                        % (tool, len(tekst))})
             return
-        vondsten = [v for v in filter_op_score(scan(tekst, config["toegestaan"]), config["minimaleZekerheid"])
+        vondsten = [v for v in filter_op_score(scan(tekst, config["toegestaan"], config["losseBsnMelden"] is not False), config["minimaleZekerheid"])
                     if not v.testgegeven and cfg.modus_voor(config, v.type, v.score) != cfg.UIT]
         if vondsten:
             per_string.append((pad, tekst, vondsten))
@@ -177,6 +177,9 @@ def schrijf_controle(invoer: dict) -> None:
 
 
 def main() -> int:
+    # Claude Code speaks UTF-8; Windows pipes default to the ANSI code page.
+    sys.stdin.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     try:
         invoer = json.load(sys.stdin)
     except ValueError:
